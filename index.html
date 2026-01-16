@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Royal Canadian Legion Branch 28 | Stellarton, Nova Scotia</title>
+  <meta name="description" content="Royal Canadian Legion Branch 28 in Stellarton, Nova Scotia. Events, membership, hall rentals, poppy campaign, and veterans support." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --text:#e9eefc;
+      --muted:#b7c3e6;
+      --accent:#d4af37;  /* gold */
+      --accent2:#e11d48; /* poppy red */
+      --border: rgba(233,238,252,.12);
+      --shadow: 0 12px 35px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(212,175,55,.22), transparent 50%),
+        radial-gradient(900px 500px at 90% 10%, rgba(225,29,72,.16), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(11,18,32,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width: 260px;
+      text-decoration:none;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(225,29,72,.95), rgba(212,175,55,.9));
+      box-shadow: var(--shadow);
+      flex:0 0 auto;
+    }
+    .brand strong{display:block; font-size:14px; letter-spacing:.2px}
+    .brand span{display:block; font-size:12px; color:var(--muted)}
+    nav ul{list-style:none; display:flex; gap:10px; padding:0; margin:0; flex-wrap:wrap; justify-content:flex-end}
+    nav a{
+      text-decoration:none;
+      font-size:13px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+      white-space:nowrap;
+    }
+    nav a:hover{color:var(--text); border-color:var(--border); background:rgba(255,255,255,.03)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 8px 18px rgba(0,0,0,.2);
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(225,29,72,.95), rgba(212,175,55,.85));
+      border-color: transparent;
+    }
+
+    .hero{padding:52px 0 18px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .brand{min-width:auto}
+    }
+    .card{
+      background: rgba(17,26,46,.85);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    h1{margin:0 0 10px; font-size: clamp(28px, 4vw, 44px); line-height:1.12}
+    .lede{color:var(--muted); font-size:16px; max-width:62ch; margin:0 0 16px}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+    .pill{
+      font-size:12px; color:var(--muted);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .kpi{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .kpi .mini{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .mini b{display:block; font-size:18px}
+    .mini small{color:var(--muted)}
+    section{padding:18px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px;
+      margin:0 0 10px;
+    }
+    .section-title h2{margin:0; font-size:20px}
+    .section-title p{margin:0; color:var(--muted); font-size:13px}
+
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .grid-2{display:grid; grid-template-columns: repeat(2, 1fr); gap:14px}
+    @media (max-width: 900px){
+      .grid-3,.grid-2{grid-template-columns:1fr}
+    }
+    .item h3{margin:0 0 6px; font-size:16px}
+    .item p{margin:0; color:var(--muted); font-size:14px}
+
+    .list{display:grid; gap:10px; margin-top:10px}
+    .event{
+      display:grid;
+      grid-template-columns: 110px 1fr;
+      gap:12px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .datebox{
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      padding:10px;
+      text-align:center;
+    }
+    .datebox b{display:block; font-size:18px}
+    .datebox small{color:var(--muted)}
+    .event .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+    .tag{
+      font-size:12px;
+      padding:6px 9px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+    }
+    .note{
+      border-left: 3px solid var(--accent2);
+      padding:12px 12px 12px 14px;
+      background: rgba(225,29,72,.08);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    form{display:grid; gap:10px}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline: none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    label{font-size:13px; color:var(--muted)}
+
+    /* Gallery */
+    .gallery-tools{
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+    }
+    .gallery-grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 900px){ .gallery-grid{grid-template-columns: 1fr 1fr} }
+    @media (max-width: 520px){ .gallery-grid{grid-template-columns: 1fr} }
+
+    .photo{
+      border-radius: 16px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    }
+    .photo img{
+      width:100%;
+      height: 220px;
+      object-fit: cover;
+      display:block;
+    }
+    .photo .cap{
+      padding:10px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    /* Lightbox */
+    dialog{
+      border:none;
+      background: rgba(11,18,32,.92);
+      color: var(--text);
+      max-width: min(980px, 95vw);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    dialog::backdrop{background: rgba(0,0,0,.6)}
+    .lightbox{
+      display:grid;
+      gap:10px;
+    }
+    .lightbox img{
+      width:100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.25);
+    }
+
+    footer{
+      margin-top:22px;
+      padding:26px 0 34px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .footergrid{display:grid; grid-template-columns: 1.2fr .8fr; gap:14px}
+    @media (max-width: 900px){.footergrid{grid-template-columns:1fr}}
+    .small{font-size:12px}
+    code{color: var(--text)}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Home">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <strong>Royal Canadian Legion • Branch 28</strong>
+            <span>Stellarton, Nova Scotia</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#rentals">Hall Rentals</a></li>
+            <li><a href="#poppy">Poppy Campaign</a></li>
+            <li><a href="#gallery">Photos</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <a class="btn primary" href="#poppy">Poppy Campaign</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card">
+          <h1>Community. Remembrance. Support.</h1>
+          <p class="lede">
+            Welcome to <b>Royal Canadian Legion Branch 28</b> in <b>Stellarton, Nova Scotia</b>.
+            We’re proud to serve Veterans and families, and to bring the community together through events and remembrance.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#events">Upcoming events</a>
+            <a class="btn" href="#rentals">Book the hall</a>
+            <a class="btn" href="#gallery">View photos</a>
+          </div>
+
+          <div class="pillrow" aria-label="Highlights">
+            <div class="pill">Hall rentals & community gatherings</div>
+            <div class="pill">Poppy Campaign & remembrance</div>
+            <div class="pill">Veterans support & referrals</div>
+            <div class="pill">Volunteers welcome</div>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="Quick info">
+          <div class="kpi">
+            <div class="mini">
+              <b>Open Hours</b>
+              <small>Set yours here</small>
+            </div>
+            <div class="mini">
+              <b>Address</b>
+              <small>Add your address</small>
+            </div>
+            <div class="mini">
+              <b>Phone</b>
+              <small>Add phone number</small>
+            </div>
+            <div class="mini">
+              <b>Email</b>
+              <small>info@branch28.ca</small>
+            </div>
+          </div>
+
+          <div style="margin-top:14px" class="note">
+            <b style="color:var(--text)">Tip:</b>
+            If you give me your address + phone + hours, I’ll plug them in everywhere and add a mobile-friendly map link.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About Branch 28</h2>
+        <p>Who we are & what we do</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card item">
+          <h3>Our Purpose</h3>
+          <p>To support Veterans and their families, promote remembrance, and provide a welcoming community hub in Stellarton.</p>
+        </div>
+        <div class="card item">
+          <h3>Community</h3>
+          <p>Events, fundraisers, and partnerships that help strengthen our community and support local initiatives.</p>
+        </div>
+        <div class="card item">
+          <h3>Get Involved</h3>
+          <p>Volunteer, attend events, rent the hall, or help during the Poppy Campaign — every bit helps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="section-title">
+        <h2>Upcoming Events</h2>
+        <p>Edit these in the code: <code>EVENTS</code></p>
+      </div>
+
+      <div class="card">
+        <div class="list" id="eventsList" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="rentals">
+      <div class="section-title">
+        <h2>Hall Rentals</h2>
+        <p>Book Branch 28 for your event</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card item">
+          <h3>Great for</h3>
+          <p>Celebrations • Community groups • Meetings • Fundraisers • Celebration of Life • Birthday Parties • Family gatherings</p>
+
+          <div class="pillrow">
+            <div class="pill">Flexible layouts</div>
+            <div class="pill">Tables & chairs</div>
+            <div class="pill">Accessible entry</div>
+          </div>
+
+          <div class="note" style="margin-top:12px">
+            Add your capacity, pricing, and any rules (licensed bar? outside catering? cleanup policy?) and I’ll format it nicely.
+          </div>
+        </div>
+
+        <div class="card item">
+          <h3>Rental inquiry</h3>
+          <p>Send us your preferred date/time, estimated attendance, and any special requirements.</p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px">
+            <a class="btn primary" href="#contact" onclick="presetTopic('Hall Rental')">Request availability</a>
+            <button class="btn" type="button" onclick="downloadRentalChecklist()">Rental checklist (PDF)</button>
+          </div>
+
+          <p class="small" style="margin-top:12px">
+            The checklist button generates a simple printable page. If you want a real PDF + booking form, tell me what fields you need.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="poppy">
+      <div class="section-title">
+        <h2>Poppy Campaign</h2>
+        <p>Honour remembrance • Support Veterans</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card item">
+          <h3>About the campaign</h3>
+          <p>
+            The poppy is worn in remembrance of those who served and sacrificed.
+            Funds raised through the Poppy Campaign support Veterans and programs in our community.
+          </p>
+          <div class="pillrow">
+            <div class="pill">Remembrance</div>
+            <div class="pill">Community support</div>
+            <div class="pill">Local impact</div>
+          </div>
+        </div>
+
+        <div class="card item">
+          <h3>How you can help</h3>
+          <p>
+            <b>Donate:</b> Give at the branch or at poppy locations during campaign season.<br/>
+            <b>Volunteer:</b> Help distribute poppies or staff a table.<br/>
+            <b>Businesses:</b> Host a poppy tray or sponsor a location.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px">
+            <a class="btn primary" href="#contact" onclick="presetTopic('Volunteer')">Volunteer for the campaign</a>
+            <a class="btn" href="#contact" onclick="presetTopic('General')">Business partnership</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="section-title" style="margin:0 0 6px">
+          <h2 style="font-size:16px; margin:0">Poppy locations</h2>
+          <p>Replace with your real list</p>
+        </div>
+        <div class="grid-3">
+          <div class="item">
+            <h3>Location 1</h3>
+            <p>Address / dates / times</p>
+          </div>
+          <div class="item">
+            <h3>Location 2</h3>
+            <p>Address / dates / times</p>
+          </div>
+          <div class="item">
+            <h3>Location 3</h3>
+            <p>Address / dates / times</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-title">
+        <h2>Photo Gallery</h2>
+        <p>Add photos to <code>images/</code> and edit <code>GALLERY</code></p>
+      </div>
+
+      <div class="card">
+        <div class="gallery-tools">
+          <div class="note" style="margin:0; flex:1">
+            Put your photos in a folder named <b>images</b> beside <b>index.html</b>.
+            Then update the list in <code>GALLERY</code>. Click any photo to enlarge.
+          </div>
+          <button class="btn" type="button" onclick="openAllTips()">Gallery tips</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+      </div>
+
+      <dialog id="lightbox">
+        <div class="lightbox">
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:center">
+            <b id="lightboxTitle">Photo</b>
+            <button class="btn" type="button" onclick="closeLightbox()">Close</button>
+          </div>
+          <img id="lightboxImg" alt="" />
+          <div class="small" style="color:var(--muted)" id="lightboxCaption"></div>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact Branch 28</h2>
+        <p>Message us (opens your email app)</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0">Send a message</h3>
+          <form id="contactForm">
+            <div>
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic" required>
+                <option value="General">General</option>
+                <option value="Hall Rental">Hall Rental</option>
+                <option value="Poppy Campaign">Poppy Campaign</option>
+                <option value="Volunteer">Volunteer</option>
+                <option value="Photo Submission">Photo Submission</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" autocomplete="name" required />
+            </div>
+
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+
+            <!-- IMPORTANT: Replace the email below with your real branch email -->
+            <button class="btn primary" type="submit">Send email to Branch 28</button>
+
+            <p class="small" style="margin:0; color:var(--muted)">
+              Want a “real” website form (no email app needed)? I can wire this to a free form service.
+            </p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Visit</h3>
+          <p style="color:var(--muted); margin-top:0">
+            <b>Royal Canadian Legion Branch 28</b><br/>
+            Stellarton, Nova Scotia<br/><br/>
+            <b>Address:</b> 140 MacKay Street<br/>
+            <b>Phone:</b> 902-755-1885<br/>
+            <b>Email:</b> legionbranch028@gmail.com
+          </p>
+
+          <div class="note">
+            <a class="btn primary"
+   href="https://www.google.com/maps/search/?api=1&query=140%20MacKay%20Street%2C%20Stellarton%2C%20NS"
+   target="_blank" rel="noopener">
+  Open in Google Maps
+</a>
+
+          </div>
+
+          <div class="pillrow" style="margin-top:12px">
+            <div class="pill">Facebook: add link</div>
+            <div class="pill">Instagram: add link</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footergrid">
+      <div>
+        <b style="color:var(--text)">Royal Canadian Legion • Branch 28</b>
+        <div class="small" style="margin-top:6px">Stellarton, Nova Scotia</div>
+        <div class="small" style="margin-top:10px">© <span id="year"></span> • All rights reserved.</div>
+      </div>
+      <div class="small">
+        <b style="color:var(--text)">Quick links</b><br/>
+        <a href="#rentals">Hall Rentals</a> • <a href="#poppy">Poppy Campaign</a> • <a href="#gallery">Photos</a> • <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== EDIT THESE DETAILS =====
+    const BRANCH_EMAIL = "legionbranch028@gmail.com";  // change to your real email
+    const BRANCH_NAME = "Royal Canadian Legion Branch 28";
+    const BRANCH_CITY = "Stellarton, Nova Scotia";
+
+    // ===== EVENTS (edit these) =====
+    const EVENTS = [
+      { title:"Thursday Night Darts",  time:"7:30 PM", location:"Main Lounge", tags:["Community"], details:"Open to anyone over 19 years of age." },
+      { title:"Community Breakfast", date:"2026-02-01", time:"9:00 AM – 11:00 AM", location:"Hall", tags:["Family-friendly"], details:"All welcome. By donation." },
+      { title:"General Meeting", Third Thursday each month", time:"7:30 PM", location:"Upstairs Hall", tags:["Members"], details:"Members: please attend or send regrets." }
+    ];
+
+    // ===== GALLERY (edit these) =====
+    // Add files to /images and update this list.
+    const GALLERY = [
+      { src:"images/01.jpg", title:"Remembrance Service", caption:"Stellarton community gathering (replace caption)." },
+      { src:"images/02.jpg", title:"Hall Event", caption:"A great night at Branch 28 (replace caption)." },
+      { src:"images/03.jpg", title:"Volunteer Team", caption:"Thank you volunteers (replace caption)." },
+      { src:"images/04.jpg", title:"Poppy Campaign", caption:"Poppies in the community (replace caption)." },
+      { src:"images/05.jpg", title:"Community Meal", caption:"Community meal event (replace caption)." },
+      { src:"images/06.jpg", title:"Branch Photo", caption:"Your branch building / group photo (replace caption)." }
+    ];
+
+    function formatDate(iso){
+      const d = new Date(iso + "T12:00:00");
+      return d.toLocaleDateString(undefined, { weekday:"short", year:"numeric", month:"short", day:"numeric" });
+    }
+    function monthDay(iso){
+      const d = new Date(iso + "T12:00:00");
+      return { mon: d.toLocaleDateString(undefined, { month:"short" }), day: d.toLocaleDateString(undefined, { day:"2-digit" }) };
+    }
+
+    function renderEvents(){
+      const list = document.getElementById("eventsList");
+      list.innerHTML = "";
+
+      const now = new Date();
+      const upcoming = EVENTS
+        .map(e => ({...e, _date: new Date(e.date + "T23:59:59")}))
+        .filter(e => e._date >= now)
+        .sort((a,b) => a._date - b._date);
+
+      if(upcoming.length === 0){
+        list.innerHTML = `<div class="note">No upcoming events listed right now. Check back soon.</div>`;
+        return;
+      }
+
+      upcoming.forEach(e => {
+        const md = monthDay(e.date);
+        const tags = (e.tags || []).map(t => `<span class="tag">${t}</span>`).join("");
+        const el = document.createElement("div");
+        el.className = "event";
+        el.innerHTML = `
+          <div class="datebox">
+            <b>${md.day}</b>
+            <small>${md.mon}</small>
+          </div>
+          <div>
+            <h3 style="margin:0">${e.title}</h3>
+            <div style="color:var(--muted); font-size:13px; margin-top:2px">
+              ${formatDate(e.date)} • ${e.time || ""} • ${e.location || ""}
+            </div>
+            <div class="meta">${tags}</div>
+            <p style="margin:8px 0 0; color:var(--muted)">${e.details || ""}</p>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    function renderGallery(){
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = "";
+
+      if(!GALLERY.length){
+        grid.innerHTML = `<div class="note">No photos yet. Add images to /images and update the GALLERY list.</div>`;
+        return;
+      }
+
+      GALLERY.forEach((p, idx) => {
+        const tile = document.createElement("div");
+        tile.className = "photo";
+        tile.innerHTML = `
+          <img src="${p.src}" alt="${p.title || 'Photo'}" loading="lazy" />
+          <div class="cap">
+            <span>${p.title || "Photo"}</span>
+            <span style="opacity:.8">#${String(idx+1).padStart(2,"0")}</span>
+          </div>
+        `;
+        tile.addEventListener("click", () => openLightbox(p));
+        grid.appendChild(tile);
+      });
+    }
+
+    function openLightbox(p){
+      const dlg = document.getElementById("lightbox");
+      document.getElementById("lightboxTitle").textContent = p.title || "Photo";
+      const img = document.getElementById("lightboxImg");
+      img.src = p.src;
+      img.alt = p.title || "Photo";
+      document.getElementById("lightboxCaption").textContent = p.caption || "";
+      dlg.showModal();
+    }
+    function closeLightbox(){
+      document.getElementById("lightbox").close();
+    }
+
+    function presetTopic(topic){
+      const sel = document.getElementById("topic");
+      sel.value = topic;
+      document.getElementById("message").focus();
+    }
+
+    // Printable checklist page (simple)
+    function downloadRentalChecklist(){
+      const win = window.open("", "_blank");
+      const html = `
+        <html><head><title>${BRANCH_NAME} | Hall Rental Checklist</title>
+        <style>
+          body{font-family:Arial, sans-serif; padding:24px; line-height:1.4}
+          h1{margin:0 0 8px}
+          .muted{color:#555}
+          ul{margin-top:10px}
+          .box{border:1px solid #aaa; padding:12px; border-radius:10px; margin:14px 0}
+        </style>
+        </head><body>
+          <h1>${BRANCH_NAME} — Hall Rental Checklist</h1>
+          <div class="muted">${BRANCH_CITY}</div>
+
+          <div class="box">
+            <b>Requested date/time:</b> _______________________________<br/>
+            <b>Type of event:</b> _____________________________________<br/>
+            <b>Expected attendance:</b> ________________________________<br/>
+            <b>Your name & phone:</b> _________________________________
+          </div>
+
+          <b>Questions to confirm</b>
+          <ul>
+            <li>Setup time / cleanup time</li>
+            <li>Tables/chairs needed</li>
+            <li>Kitchen access required</li>
+            <li>Sound system / stage needs</li>
+            <li>Licensed bar (yes/no) & rules</li>
+            <li>Deposit and payment schedule</li>
+            <li>Insurance requirements (if any)</li>
+          </ul>
+
+          <p class="muted">To finalize: email the branch with details and preferred dates.</p>
+          <script>window.print();</script>
+        </body></html>`;
+      win.document.write(html);
+      win.document.close();
+    }
+
+    function openAllTips(){
+      alert(
+`Gallery tips:
+• Put photos in a folder named "images" next to index.html
+• Use simple names like 01.jpg, 02.jpg, 03.jpg
+• Update the GALLERY list in the code with titles/captions
+• Keep images under ~1–2 MB each for fast loading`
+      );
+    }
+
+    // Simple mailto form (no backend)
+    document.getElementById("contactForm").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const topic = document.getElementById("topic").value;
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent(`[${topic}] Message for ${BRANCH_NAME}`);
+      const body = encodeURIComponent(
+        `Topic: ${topic}\nName: ${name}\nEmail: ${email}\n\n${message}\n`
+      );
+      window.location.href = `mailto:${BRANCH_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderEvents();
+    renderGallery();
+  </script>
+</body>
+</html>
